@@ -35,7 +35,7 @@ private:
 public:
 	AlchemyWorkShop() 
 	{
-
+		 
 	}
 
 	void addRecipe(const string& name, const vector<string>& ingredients)
@@ -113,11 +113,17 @@ int main()
 
 	potion->searchRecipeByName("healing potion");
 
+	
 	vector<PotionRecipe> waterRecipes =
 		potion->searchRecipeByIngredient("물");
 
+	if (waterRecipes.empty()) // 검색한 재료를 사용한 레시피가 없을 때의 예외처리 + 벡터는 빈값을 가져도 에러가 발생하지 않는다.
+	{
+		cout << "해당 재료를 사용한 레시피가 없습니다." << endl;
+	}
 	cout << "물을 사용하는 레시피 수 : "
 		<< waterRecipes.size() << endl;
 
+	delete potion;
 	return 0;
 }
